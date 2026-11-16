@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: deployment_db
+      POSTGRES_USER: appuser
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+  test-repository-1:
+    image: task05-sample:local
+    environment:
+      - SERVER_PORT=8081
+    ports:
+      - "8081:8080"
+
+volumes:
+  postgres_data:

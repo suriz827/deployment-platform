@@ -1,0 +1,14 @@
+databaseChangeLog:
+  - changeSet:
+      id: 003-add-container-id-and-host-port
+      author: suri
+      changes:
+        - addColumn:
+            tableName: deployments
+            columns:
+              - column:
+                  name: container_id
+                  type: VARCHAR(64)
+              - column:
+                  name: host_port
+                  type: int

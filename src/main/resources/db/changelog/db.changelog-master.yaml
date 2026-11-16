@@ -1,0 +1,9 @@
+databaseChangeLog:
+  - include:
+      file: db/changelog/changes/001-create-deployments.yaml
+  - include:
+      file: db/changelog/changes/002-correct-cancelled-status.yaml
+  - include:
+      file: db/changelog/changes/003-add-container-id-and-host-port.yaml
+  - include:
+      file: db/changelog/changes/004-add-deployment-version.yaml

@@ -1,0 +1,12 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002-correct-cancelled-status
+      author: suri
+      changes:
+        - update:
+            tableName: deployments
+            columns:
+              - column:
+                  name: status
+                  value: "CANCELLED"
+            where: "status = 'CANCALLED'"
